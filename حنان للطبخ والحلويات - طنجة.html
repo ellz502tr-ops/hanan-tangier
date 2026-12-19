@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حنان للطبخ والحلويات - طنجة</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        burgundy: '#5b1322',
+                        burgundyDark: '#3c0b15',
+                        gold: '#c59b43',
+                        cream: '#faf6ef',
+                        ink: '#241518'
+                    },
+                    fontFamily: {
+                        sans: ['Cairo', 'Tajawal', 'system-ui', 'sans-serif'],
+                        serif: ['Amiri', 'Cairo', 'serif']
+                    }
+                }
+            }
+        };
+    </script>
+    <style>
+        body {
+            background-color: #faf6ef;
+            color: #241518;
+            overflow-x: hidden;
+        }
+        .photo-frame {
+            background: linear-gradient(145deg, #f4ead9, #e6d3b3);
+        }
+        .card-hover {
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 18px 34px -14px rgba(91, 19, 34, 0.25);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-burgundy selection:text-cream">
+
+    <!-- Header -->
+    <header class="sticky top-0 z-40 bg-burgundy text-cream border-b-2 border-gold shadow-md">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-2">
+            <!-- Brand Mark -->
+            <a href="#top" class="flex items-center gap-2.5 min-w-0 shrink-0">
+                <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-burgundyDark border border-gold text-gold flex items-center justify-center font-serif text-xl font-bold shrink-0">
+                    ح
+                </div>
+                <div class="leading-tight">
+                    <div class="text-sm sm:text-lg font-extrabold text-cream whitespace-nowrap">حنان للطبخ والحلويات</div>
+                    <div class="text-[11px] sm:text-xs text-gold font-semibold whitespace-nowrap">طنجة، المغرب</div>
+                </div>
+            </a>
+
+            <!-- Desktop Nav -->
+            <nav class="hidden md:flex items-center gap-6 text-sm font-bold text-cream/90">
+                <a href="#menu" class="hover:text-gold transition whitespace-nowrap">القائمة</a>
+                <a href="#delivery" class="hover:text-gold transition whitespace-nowrap">التوصيل</a>
+            </nav>
+
+            <!-- Actions: Phone & Cart -->
+            <div class="flex items-center gap-2 shrink-0">
+                <a href="tel:0622596128" class="bg-gold hover:bg-[#b28935] text-burgundyDark font-extrabold text-xs sm:text-sm px-3 py-2 rounded-xl flex items-center gap-1.5 whitespace-nowrap transition">
+                    <i class="fa-solid fa-phone"></i>
+                    <span dir="ltr">0622596128</span>
+                </a>
+
+                <button type="button" onclick="openCart()" aria-label="فتح سلة الطلبات" class="relative bg-cream hover:bg-white text-burgundy font-extrabold text-xs sm:text-sm px-3 py-2 rounded-xl border border-gold flex items-center gap-1.5 whitespace-nowrap transition">
+                    <i class="fa-solid fa-basket-shopping"></i>
+                    <span class="hidden sm:inline">السلة</span>
+                    <span id="cart-badge" class="bg-burgundy text-gold text-xs font-black min-w-[20px] h-5 px-1 rounded-full inline-flex items-center justify-center">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section with Chef Hanan Photo Frame -->
+    <section id="top" class="py-10 sm:py-14 bg-gradient-to-b from-[#f4ead9] to-cream border-b border-gold/40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-7 space-y-5 text-center lg:text-right">
+                <div class="inline-flex items-center gap-2 bg-burgundy/10 text-burgundy border border-gold/60 px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold">
+                    <i class="fa-solid fa-location-dot text-gold"></i>
+                    <span>طنجة، المغرب • جودة، مذاق، وإتقان</span>
+                </div>
+                <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-burgundy leading-tight">
+                    حنان للطبخ والحلويات
+                </h1>
+                <p class="text-lg sm:text-xl font-extrabold text-gold">
+                    جودة، مذاق، وإتقان
+                </p>
+                <p class="text-sm sm:text-base text-ink/80 leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                    ضيافة مغربية أصيلة بلمسة منزلية راقية في طنجة، تُحضّر بحب وإتقان لتناسب موائدكم اليومية ومناسباتكم السعيدة.
+                </p>
+                <div class="flex flex-wrap justify-center lg:justify-start gap-3 pt-1">
+                    <a href="#menu" class="bg-burgundy hover:bg-burgundyDark text-cream font-extrabold px-6 py-3.5 rounded-2xl shadow transition flex items-center gap-2">
+                        <i class="fa-solid fa-utensils text-gold"></i>
+                        <span>تصفح القائمة</span>
+                    </a>
+                    <button type="button" onclick="openCart()" class="bg-white hover:bg-[#f6efe3] text-burgundy border-2 border-gold font-extrabold px-6 py-3.5 rounded-2xl shadow-sm transition flex items-center gap-2">
+                        <i class="fa-solid fa-basket-shopping text-gold"></i>
+                        <span>اطلب الآن</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Chef Hanan Photographic Card -->
+            <div class="lg:col-span-5">
+                <div class="bg-burgundy rounded-3xl p-5 border-2 border-gold shadow-xl text-cream">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-xs font-bold bg-burgundyDark text-gold px-3 py-1 rounded-full border border-gold/50">
+                            الشاف حنان
+                        </span>
+                        <span class="text-xs text-cream/80 font-semibold">طنجة، المغرب</span>
+                    </div>
+
+                    <div class="group relative aspect-[4/3] w-full rounded-2xl overflow-hidden photo-frame border border-gold/70">
+                        <img
+                            id="chef-photo"
+                            src="9aa683d3.jpeg"
+                            alt="صورة الشاف حنان بزي الطبخ الأبيض والحجاب الأزرق الفاتح تحمل صينية حلويات"
+                            onclick="openLightbox('chef')"
+                            onload="onChefImageLoaded()"
+                            onerror="onChefImageError()"
+                            class="w-full h-full object-cover object-top cursor-zoom-in"
+                        >
+                        <button
+                            type="button"
+                            onclick="triggerChefUpload()"
+                            title="تغيير صورة الشاف"
+                            aria-label="تغيير صورة الشاف"
+                            class="opacity-0 group-hover:opacity-100 focus:opacity-100 transition-opacity duration-200 absolute bottom-3 left-3 w-10 h-10 rounded-xl bg-burgundyDark/90 hover:bg-burgundy text-gold border border-gold/70 shadow-lg flex items-center justify-center"
+                        >
+                            <i class="fa-solid fa-camera text-sm"></i>
+                        </button>
+                        <div id="chef-placeholder" class="hidden w-full h-full flex-col items-center justify-center p-6 text-center text-burgundy">
+                            <i class="fa-solid fa-user-chef text-4xl text-gold mb-2"></i>
+                            <p class="font-extrabold text-base">الشاف حنان</p>
+                        </div>
+                    </div>
+
+                    <input id="chef-file-input" type="file" accept="image/*" class="hidden" onchange="handleChefUpload(event)">
+
+                    <div class="mt-4 flex items-center justify-between gap-2">
+                        <div>
+                            <h2 class="font-extrabold text-lg text-gold">جودة، مذاق، وإتقان</h2>
+                            <p class="text-xs text-cream/80">الهاتف: <span dir="ltr">0622596128</span></p>
+                        </div>
+                        <a href="#menu" class="bg-gold hover:bg-[#b28935] text-burgundyDark text-xs font-extrabold px-4 py-2 rounded-xl transition">
+                            اكتشف الأطباق
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="py-12 sm:py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+            <div>
+                <span class="text-xs font-extrabold text-gold uppercase tracking-wider">القائمة اليومية</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-burgundy mt-1">أطباقنا وحلوياتنا بأثمنة رمزية</h2>
+            </div>
+
+            <!-- Category Tabs -->
+            <div id="category-tabs" class="flex flex-wrap gap-2">
+                <button type="button" data-cat="all" onclick="setCategory('all')" class="cat-btn bg-burgundy text-cream border border-gold px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition">الكل</button>
+                <button type="button" data-cat="sweets" onclick="setCategory('sweets')" class="cat-btn bg-white text-burgundy border border-gold/50 hover:bg-[#f6efe3] px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition">حلويات ومملحات</button>
+                <button type="button" data-cat="bakery" onclick="setCategory('bakery')" class="cat-btn bg-white text-burgundy border border-gold/50 hover:bg-[#f6efe3] px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition">مخبوزات</button>
+                <button type="button" data-cat="mains" onclick="setCategory('mains')" class="cat-btn bg-white text-burgundy border border-gold/50 hover:bg-[#f6efe3] px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition">أطباق رئيسية</button>
+            </div>
+        </div>
+
+        <div id="menu-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"></div>
+    </section>
+
+    <!-- Delivery & Contact Footer -->
+    <footer id="delivery" class="bg-burgundy text-cream py-12 border-t-2 border-gold">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-8 items-center">
+            <div class="space-y-2 text-center md:text-right">
+                <h3 class="font-serif text-2xl font-bold text-gold">حنان للطبخ والحلويات</h3>
+                <p class="text-sm text-cream/85">جودة، مذاق، وإتقان • طنجة، المغرب</p>
+            </div>
+            <div class="text-center space-y-1 text-sm text-cream/85">
+                <p class="font-bold text-gold">مناطق التوصيل في طنجة:</p>
+                <p>بني مكادة • وسط المدينة • مالاباطا • مرشان • السواني • كاسابراطا</p>
+            </div>
+            <div class="flex flex-wrap justify-center md:justify-end gap-3">
+                <a href="tel:0622596128" class="bg-gold text-burgundyDark font-extrabold px-4 py-2.5 rounded-xl text-sm flex items-center gap-2">
+                    <i class="fa-solid fa-phone"></i>
+                    <span dir="ltr">0622596128</span>
+                </a>
+                <button type="button" onclick="openCart()" class="bg-cream text-burgundy font-extrabold px-4 py-2.5 rounded-xl text-sm flex items-center gap-2">
+                    <i class="fa-solid fa-basket-shopping"></i>
+                    <span>إتمام الطلب</span>
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart Drawer -->
+    <div id="cart-drawer" onclick="if(event.target===this)closeCart()" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-xs flex justify-end">
+        <div class="w-full max-w-md bg-cream h-full flex flex-col border-r-2 border-gold shadow-2xl">
+            <div class="bg-burgundy text-cream px-5 py-4 flex items-center justify-between border-b border-gold">
+                <h3 class="font-extrabold text-lg flex items-center gap-2">
+                    <i class="fa-solid fa-basket-shopping text-gold"></i>
+                    <span>سلة الطلبات</span>
+                </h3>
+                <button type="button" onclick="closeCart()" aria-label="إغلاق السلة" class="w-9 h-9 rounded-xl bg-burgundyDark text-gold flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div id="cart-items" class="flex-1 overflow-y-auto p-4 space-y-3"></div>
+
+            <div class="p-4 bg-white border-t border-gold/50 space-y-3">
+                <div class="flex items-center justify-between font-black text-lg text-burgundy">
+                    <span>المجموع</span>
+                    <span id="cart-total">0 DH</span>
+                </div>
+
+                <div>
+                    <label for="customer-name" class="block text-xs font-bold text-ink/75 mb-1">الاسم الكامل</label>
+                    <input id="customer-name" type="text" placeholder="أدخل اسمك" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm focus:outline-none focus:border-burgundy">
+                </div>
+
+                <div>
+                    <label for="customer-area" class="block text-xs font-bold text-ink/75 mb-1">الحي في طنجة</label>
+                    <select id="customer-area" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm bg-white focus:outline-none focus:border-burgundy">
+                        <option value="بني مكادة">بني مكادة</option>
+                        <option value="وسط المدينة">وسط المدينة</option>
+                        <option value="مالاباطا">مالاباطا</option>
+                        <option value="مرشان">مرشان</option>
+                        <option value="السواني">السواني</option>
+                        <option value="كاسابراطا">كاسابراطا</option>
+                    </select>
+                </div>
+
+                <button type="button" onclick="sendWhatsAppOrder()" class="w-full bg-[#25D366] hover:bg-[#1ebe5d] text-white font-extrabold py-3.5 rounded-2xl shadow flex items-center justify-center gap-2 transition">
+                    <i class="fa-brands fa-whatsapp text-xl"></i>
+                    <span>إرسال الطلب عبر واتساب</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Lightbox Modal -->
+    <div id="lightbox-modal" onclick="if(event.target===this)closeLightbox()" class="fixed inset-0 z-50 hidden bg-black/85 flex items-center justify-center p-4">
+        <div class="bg-burgundyDark border-2 border-gold rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl">
+            <div class="px-5 py-3.5 flex items-center justify-between text-cream border-b border-gold/40">
+                <span id="lightbox-caption" class="font-bold text-gold text-sm sm:text-base">معاينة الصورة</span>
+                <button type="button" onclick="closeLightbox()" aria-label="إغلاق المعاينة" class="w-9 h-9 rounded-xl bg-burgundy text-gold flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="p-4 bg-black flex items-center justify-center">
+                <img id="lightbox-img" src="" alt="معاينة" class="max-h-[72vh] w-auto rounded-2xl object-contain">
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-5 left-5 z-50 translate-y-20 opacity-0 transition-all duration-300 bg-burgundy text-cream border border-gold px-4 py-3 rounded-2xl shadow-xl text-sm font-bold flex items-center gap-2">
+        <i class="fa-solid fa-circle-check text-gold"></i>
+        <span id="toast-msg">تم التحديث</span>
+    </div>
+
+    <script>
+        const STORAGE_KEY = 'hanan_tangier_photos_v2';
+        const WHATSAPP_PHONE = '212622596128';
+        const CHEF_LOCAL_FILE = '9aa683d3.jpeg';
+
+        // Menu items strictly matching requirements (NO Harira)
+        const MENU_ITEMS = [
+            {
+                id: 'halawiyat',
+                name: 'حلويات مغربية مشكلة (غريبة وكعب غزال)',
+                description: 'تشكيلة فاخرة من الغريبة وكعب غزال المحضرة بعناية للمناسبات وأوقات الشاي.',
+                category: 'sweets',
+                categoryLabel: 'حلويات ومملحات',
+                price: 85,
+                unit: 'كغ',
+                filename: 'ca2f3693.jpeg'
+            },
+            {
+                id: 'chebakia',
+                name: 'شباكية بالزنجلان والعسل',
+                description: 'شباكية هشيشة معطرة بالنافع والقرفة ومغطاة بالعسل الطبيعي والزنجلان المحمص.',
+                category: 'sweets',
+                categoryLabel: 'حلويات ومملحات',
+                price: 60,
+                unit: 'كغ',
+                filename: '9979506d.jpeg'
+            },
+            {
+                id: 'briouates',
+                name: 'بريوات باللوز والعسل',
+                description: 'بريوات ذهبية مقرمشة محشوة باللوز ومسقية بالعسل بنكهة مغربية أصيلة.',
+                category: 'sweets',
+                categoryLabel: 'حلويات ومملحات',
+                price: 45,
+                unit: 'صحن',
+                filename: '58c75fb9.jpeg'
+            },
+            {
+                id: 'pastilla',
+                name: 'بسطيلة ملكية بالدجاج واللوز',
+                description: 'ورقة مقرمشة بحشوة دجاج متبلة ولوز مقرمش مزينة بالقرفة والسكر الصقيل.',
+                category: 'mains',
+                categoryLabel: 'أطباق رئيسية',
+                price: 180,
+                unit: 'صحن',
+                filename: '361ce741.jpeg'
+            },
+            {
+                id: 'msemen',
+                name: 'مسمن وملوي مغربي مورق',
+                description: 'مسمن وملوي ساخن مورق بالزبدة والسميد مثالي للفطور والكوتي.',
+                category: 'bakery',
+                categoryLabel: 'مخبوزات',
+                price: 6,
+                unit: 'وحدة',
+                filename: '6b1bcec0.jpeg'
+            },
+            {
+                id: 'sellou',
+                name: 'سفوف (سلو) مغربي باللوز',
+                description: 'سلو غني باللوز والزنجلان والأعشاب العطرية بقوام متوازن ومذاق أصيل.',
+                category: 'sweets',
+                categoryLabel: 'حلويات ومملحات',
+                price: 95,
+                unit: 'كغ',
+                filename: 'cdd57942.jpeg'
+            },
+            {
+                id: 'tajine',
+                name: 'طاجين دجاج بالزيتون والحامض',
+                description: 'طاجين تقليدي مطهو على نار هادئة مع الزيتون الأحمر والحامض المصير.',
+                category: 'mains',
+                categoryLabel: 'أطباق رئيسية',
+                price: 75,
+                unit: 'طاجين',
+                filename: 'e645a8af.jpeg'
+            }
+        ];
+
+        let photos = loadPhotos();
+        let activeCategory = 'all';
+        let cart = [];
+
+        function loadPhotos() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                return raw ? JSON.parse(raw) : {};
+            } catch (err) {
+                return {};
+            }
+        }
+
+        function savePhotos() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(photos));
+            } catch (err) {
+                showToast('تعذر حفظ الصورة (حجم الملف كبير)');
+            }
+        }
+
+        function readImageFile(file, callback) {
+            if (!file || !file.type.startsWith('image/')) {
+                showToast('يرجى اختيار ملف صورة صالح');
+                return;
+            }
+            const reader = new FileReader();
+            reader.onload = () => {
+                const img = new Image();
+                img.onload = () => {
+                    const maxDim = 960;
+                    let { width, height } = img;
+                    if (width > maxDim || height > maxDim) {
+                        const scale = Math.min(maxDim / width, maxDim / height);
+                        width = Math.round(width * scale);
+                        height = Math.round(height * scale);
+                    }
+                    const canvas = document.createElement('canvas');
+                    canvas.width = width;
+                    canvas.height = height;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, width, height);
+                    callback(canvas.toDataURL('image/jpeg', 0.84));
+                };
+                img.src = reader.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function triggerChefUpload() {
+            document.getElementById('chef-file-input').click();
+        }
+
+        function handleChefUpload(event) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+            readImageFile(file, (dataUrl) => {
+                photos.chef = dataUrl;
+                savePhotos();
+                renderChefPhoto();
+                showToast('تم حفظ صورة الشاف حنان');
+            });
+            event.target.value = '';
+        }
+
+        function clearChefPhoto() {
+            delete photos.chef;
+            savePhotos();
+            renderChefPhoto();
+            showToast('تمت العودة إلى الصورة الافتراضية للشاف');
+        }
+
+        function onChefImageLoaded() {
+            const img = document.getElementById('chef-photo');
+            const placeholder = document.getElementById('chef-placeholder');
+            img.classList.remove('hidden');
+            placeholder.classList.add('hidden');
+            placeholder.classList.remove('flex');
+        }
+
+        function onChefImageError() {
+            const img = document.getElementById('chef-photo');
+            const placeholder = document.getElementById('chef-placeholder');
+            img.classList.add('hidden');
+            placeholder.classList.remove('hidden');
+            placeholder.classList.add('flex');
+        }
+
+        function renderChefPhoto() {
+            const img = document.getElementById('chef-photo');
+            img.src = photos.chef || CHEF_LOCAL_FILE;
+        }
+
+        function triggerDishUpload(id) {
+            const input = document.getElementById('file-' + id);
+            if (input) input.click();
+        }
+
+        function handleDishUpload(id, event) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+            readImageFile(file, (dataUrl) => {
+                photos[id] = dataUrl;
+                savePhotos();
+                renderMenu();
+                showToast('تم حفظ صورة الطبق');
+            });
+            event.target.value = '';
+        }
+
+        function onDishImageLoaded(id) {
+            const img = document.getElementById('img-' + id);
+            const ph = document.getElementById('ph-' + id);
+            if (img && ph) {
+                img.classList.remove('hidden');
+                ph.classList.add('hidden');
+                ph.classList.remove('flex');
+            }
+        }
+
+        function onDishImageError(id) {
+            const img = document.getElementById('img-' + id);
+            const ph = document.getElementById('ph-' + id);
+            if (img && ph) {
+                img.classList.add('hidden');
+                ph.classList.remove('hidden');
+                ph.classList.add('flex');
+            }
+        }
+
+        function setCategory(cat) {
+            activeCategory = cat;
+            document.querySelectorAll('.cat-btn').forEach((btn) => {
+                const active = btn.dataset.cat === cat;
+                btn.className = active
+                    ? 'cat-btn bg-burgundy text-cream border border-gold px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition'
+                    : 'cat-btn bg-white text-burgundy border border-gold/50 hover:bg-[#f6efe3] px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition';
+            });
+            renderMenu();
+        }
+
+        function renderMenu() {
+            const grid = document.getElementById('menu-grid');
+            const filtered = activeCategory === 'all'
+                ? MENU_ITEMS
+                : MENU_ITEMS.filter((item) => item.category === activeCategory);
+
+            grid.innerHTML = filtered.map((item) => {
+                const hasCustom = Boolean(photos[item.id]);
+                const src = hasCustom ? photos[item.id] : item.filename;
+                return `
+                    <article class="bg-white rounded-3xl border border-gold/50 shadow-sm overflow-hidden card-hover flex flex-col justify-between">
+                        <div>
+                            <div class="group relative aspect-[4/3] photo-frame border-b border-gold/40 overflow-hidden">
+                                <img
+                                    id="img-${item.id}"
+                                    src="${src}"
+                                    alt="${item.name}"
+                                    onclick="openLightbox('${item.id}')"
+                                    onload="onDishImageLoaded('${item.id}')"
+                                    onerror="onDishImageError('${item.id}')"
+                                    class="w-full h-full object-cover cursor-zoom-in"
+                                >
+                                <div id="ph-${item.id}" class="hidden w-full h-full flex-col items-center justify-center p-4 text-center">
+                                    <i class="fa-solid fa-utensils text-2xl text-burgundy/60 mb-2"></i>
+                                    <span class="text-xs font-extrabold text-burgundy">${item.name}</span>
+                                </div>
+                                <span class="absolute top-3 right-3 bg-burgundy text-gold text-[11px] font-extrabold px-3 py-1 rounded-full border border-gold/60">
+                                    ${item.categoryLabel}
+                                </span>
+                                <button
+                                    type="button"
+                                    onclick="triggerDishUpload('${item.id}')"
+                                    title="تغيير صورة الطبق"
+                                    aria-label="تغيير صورة الطبق"
+                                    class="opacity-0 group-hover:opacity-100 focus:opacity-100 transition-opacity duration-200 absolute bottom-3 left-3 w-9 h-9 rounded-xl bg-white/95 hover:bg-white text-burgundy border border-gold shadow flex items-center justify-center"
+                                >
+                                    <i class="fa-solid fa-camera text-xs"></i>
+                                </button>
+                                <input id="file-${item.id}" type="file" accept="image/*" class="hidden" onchange="handleDishUpload('${item.id}', event)">
+                            </div>
+
+                            <div class="p-4 space-y-2">
+                                <h3 class="font-extrabold text-base text-burgundy leading-snug">${item.name}</h3>
+                                <p class="text-xs text-ink/75 leading-relaxed">${item.description}</p>
+                                <div class="flex items-baseline justify-between bg-cream px-3 py-2 rounded-xl border border-gold/30">
+                                    <span class="text-lg font-black text-burgundy">${item.price} DH</span>
+                                    <span class="text-xs font-bold text-ink/70">/ ${item.unit}</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="px-4 pb-4 grid grid-cols-2 gap-2">
+                            <button type="button" onclick="addToCart('${item.id}')" class="bg-burgundy hover:bg-burgundyDark text-cream font-extrabold text-xs py-2.5 rounded-xl flex items-center justify-center gap-1.5 transition">
+                                <i class="fa-solid fa-cart-plus text-gold"></i>
+                                <span>أضف للسلة</span>
+                            </button>
+                            <button type="button" onclick="orderSingleWhatsApp('${item.id}')" class="bg-[#25D366] hover:bg-[#1ebe5d] text-white font-extrabold text-xs py-2.5 rounded-xl flex items-center justify-center gap-1.5 transition">
+                                <i class="fa-brands fa-whatsapp text-sm"></i>
+                                <span>واتساب</span>
+                            </button>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        function addToCart(id) {
+            const item = MENU_ITEMS.find((m) => m.id === id);
+            if (!item) return;
+            const existing = cart.find((c) => c.id === id);
+            if (existing) existing.qty += 1;
+            else cart.push({ id: item.id, name: item.name, price: item.price, unit: item.unit, qty: 1 });
+            updateCartUI();
+            showToast('تمت إضافة ' + item.name + ' إلى السلة');
+        }
+
+        function changeQty(id, delta) {
+            const idx = cart.findIndex((c) => c.id === id);
+            if (idx === -1) return;
+            cart[idx].qty += delta;
+            if (cart[idx].qty <= 0) cart.splice(idx, 1);
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const totalQty = cart.reduce((sum, i) => sum + i.qty, 0);
+            const totalPrice = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+            document.getElementById('cart-badge').textContent = totalQty;
+            document.getElementById('cart-total').textContent = totalPrice + ' DH';
+
+            const container = document.getElementById('cart-items');
+            if (!cart.length) {
+                container.innerHTML = '<div class="text-center py-12 text-ink/60 font-bold text-sm">السلة فارغة حالياً</div>';
+                return;
+            }
+
+            container.innerHTML = cart.map((item) => `
+                <div class="bg-white rounded-2xl p-3.5 border border-gold/40 flex items-center justify-between gap-3">
+                    <div class="min-w-0">
+                        <div class="font-extrabold text-sm text-burgundy truncate">${item.name}</div>
+                        <div class="text-xs text-ink/70">${item.price} DH / ${item.unit}</div>
+                    </div>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                        <button type="button" onclick="changeQty('${item.id}', 1)" class="w-7 h-7 rounded-lg bg-burgundy text-gold font-black">+</button>
+                        <span class="w-5 text-center font-black text-sm">${item.qty}</span>
+                        <button type="button" onclick="changeQty('${item.id}', -1)" class="w-7 h-7 rounded-lg bg-stone-200 text-ink font-black">-</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function openCart() {
+            updateCartUI();
+            document.getElementById('cart-drawer').classList.remove('hidden');
+        }
+
+        function closeCart() {
+            document.getElementById('cart-drawer').classList.add('hidden');
+        }
+
+        function buildWhatsAppUrl(message) {
+            return 'https://wa.me/' + WHATSAPP_PHONE + '?text=' + encodeURIComponent(message);
+        }
+
+        function orderSingleWhatsApp(id) {
+            const item = MENU_ITEMS.find((m) => m.id === id);
+            if (!item) return;
+            const area = document.getElementById('customer-area').value;
+            const msg = 'السلام عليكم الشاف حنان، أريد طلب: ' + item.name + ' (' + item.price + ' DH / ' + item.unit + ') - الحي: ' + area;
+            window.open(buildWhatsAppUrl(msg), '_blank', 'noopener,noreferrer');
+        }
+
+        function sendWhatsAppOrder() {
+            if (!cart.length) {
+                showToast('أضف طبقاً واحداً على الأقل إلى السلة');
+                return;
+            }
+            const name = document.getElementById('customer-name').value.trim() || 'زبون كريم';
+            const area = document.getElementById('customer-area').value;
+            const total = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+
+            let msg = 'السلام عليكم الشاف حنان، طلبية جديدة:\n';
+            msg += 'الاسم: ' + name + '\n';
+            msg += 'الحي (طنجة): ' + area + '\n';
+            cart.forEach((item) => {
+                msg += '- ' + item.name + ' (' + item.qty + ' × ' + item.price + ' DH)\n';
+            });
+            msg += 'المجموع: ' + total + ' DH';
+
+            window.open(buildWhatsAppUrl(msg), '_blank', 'noopener,noreferrer');
+        }
+
+        function openLightbox(key) {
+            const item = MENU_ITEMS.find((m) => m.id === key);
+            const src = key === 'chef'
+                ? (photos.chef || CHEF_LOCAL_FILE)
+                : (photos[key] || (item ? item.filename : ''));
+            if (!src) {
+                showToast('أرفق صورة أولاً لمعاينتها');
+                return;
+            }
+            document.getElementById('lightbox-img').src = src;
+            document.getElementById('lightbox-caption').textContent = key === 'chef' ? 'الشاف حنان — جودة، مذاق، وإتقان' : (item ? item.name : 'معاينة');
+            document.getElementById('lightbox-modal').classList.remove('hidden');
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightbox-modal').classList.add('hidden');
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-msg').textContent = msg;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            clearTimeout(window.__toastTimer);
+            window.__toastTimer = setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 2400);
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeLightbox();
+                closeCart();
+            }
+        });
+
+        window.addEventListener('DOMContentLoaded', () => {
+            renderChefPhoto();
+            renderMenu();
+            updateCartUI();
+        });
+    </script>
+</body>
+</html>
